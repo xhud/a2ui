@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2UI 送礼助手</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-light: #A78BFA;
+            --primary-bg: #F3E8FF;
+            --primary-dark: #5B21B6;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --text-muted: #9CA3AF;
+            --bg-white: #FFFFFF;
+            --bg-gray: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --border: #E5E7EB;
+            --border-light: #F3F4F6;
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #EDE9FE 0%, #F3E8FF 30%, #FCE7F3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 32px);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-white);
+        }
+
+        .header-tabs {
+            display: flex;
+            gap: 24px;
+        }
+
+        .header-tab {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .header-tab:hover {
+            color: var(--text-secondary);
+        }
+
+        .header-tab.active {
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom-color: var(--primary);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-area::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-area::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        /* Messages */
+        .message {
+            max-width: 95%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(12px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message.user .bubble {
+            background: var(--bg-gray);
+            color: var(--text-primary);
+            border-radius: var(--radius) var(--radius) var(--radius-xs) var(--radius);
+            padding: 12px 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            width: 100%;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .ai-avatar {
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .ai-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .ai-text {
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        /* ==================== A2UI Components ==================== */
+
+        .a2ui-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .a2ui-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .a2ui-column.alignment-start { align-items: flex-start; }
+        .a2ui-column.alignment-center { align-items: center; }
+        .a2ui-column.alignment-end { align-items: flex-end; }
+        .a2ui-column.alignment-stretch { align-items: stretch; }
+
+        .a2ui-column.distribution-start { justify-content: flex-start; }
+        .a2ui-column.distribution-center { justify-content: center; }
+        .a2ui-column.distribution-end { justify-content: flex-end; }
+        .a2ui-column.distribution-spaceBetween { justify-content: space-between; }
+        .a2ui-column.distribution-spaceAround { justify-content: space-around; }
+        .a2ui-column.distribution-spaceEvenly { justify-content: space-evenly; }
+
+        .a2ui-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .a2ui-row.alignment-start { align-items: flex-start; }
+        .a2ui-row.alignment-center { align-items: center; }
+        .a2ui-row.alignment-end { align-items: flex-end; }
+        .a2ui-row.alignment-stretch { align-items: stretch; }
+
+        .a2ui-row.distribution-start { justify-content: flex-start; }
+        .a2ui-row.distribution-center { justify-content: center; }
+        .a2ui-row.distribution-end { justify-content: flex-end; }
+        .a2ui-row.distribution-spaceBetween { justify-content: space-between; }
+        .a2ui-row.distribution-spaceAround { justify-content: space-around; }
+        .a2ui-row.distribution-spaceEvenly { justify-content: space-evenly; }
+
+        /* Button Grid Layout */
+        .a2ui-button-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .a2ui-button-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .a2ui-grid {
+            display: grid;
+            gap: 10px;
+            width: 100%;
+        }
+
+        /* Text Styles */
+        .a2ui-text {
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .a2ui-text.h1 { font-size: 28px; font-weight: 700; }
+        .a2ui-text.h2 { font-size: 22px; font-weight: 600; }
+        .a2ui-text.h3 { font-size: 18px; font-weight: 600; }
+        .a2ui-text.h4 { font-size: 15px; font-weight: 600; }
+        .a2ui-text.h5 { font-size: 14px; font-weight: 500; }
+        .a2ui-text.body { 
+            font-size: 14px; 
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .a2ui-text.caption { 
+            font-size: 13px; 
+            color: var(--primary); 
+            font-weight: 500; 
+        }
+
+        /* Button Styles */
+        .a2ui-button {
+            padding: 12px 18px;
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+            background: var(--bg-white);
+            color: var(--text-primary);
+            text-align: center;
+            min-width: 70px;
+            white-space: nowrap;
+        }
+
+        .a2ui-button:hover {
+            background: var(--bg-gray);
+            border-color: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .a2ui-button:active {
+            transform: translateY(0);
+        }
+
+        /* Image Styles */
+        .a2ui-image {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--bg-gray);
+        }
+
+        .a2ui-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .a2ui-image.fit-contain img { object-fit: contain; }
+        .a2ui-image.fit-fill img { object-fit: fill; }
+        .a2ui-image.fit-none img { object-fit: none; }
+
+        /* Gift Card Specific */
+        .a2ui-card .a2ui-row {
+            gap: 12px;
+        }
+
+        .a2ui-card .a2ui-image {
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
+        }
+
+        .a2ui-card .a2ui-column.gift-info {
+            flex: 1;
+            gap: 4px;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--bg-white);
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 18px;
+        }
+
+        .send-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .send-btn:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .loading-spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error */
+        .error-message {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #DC2626;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+        }
+
+        /* Welcome */
+        .welcome {
+            text-align: center;
+            padding: 60px 24px;
+        }
+
+        .welcome-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .welcome-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 16px;
+            justify-content: center;
+        }
+
+        .quick-action {
+            padding: 10px 18px;
+            background: var(--bg-gray);
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .quick-action:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <div class="header-tabs">
+            <div class="header-tab active">对话</div>
+            <div class="header-tab">爱购</div>
+        </div>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+        <div class="welcome">
+            <div class="welcome-icon">🎁</div>
+            <div class="welcome-title">AI 送礼助手</div>
+            <div class="welcome-desc">告诉我你要送礼的对象，我来帮你挑选合适的礼物</div>
+        </div>
+    </div>
+
+    <div class="quick-actions" id="quickActions">
+        <button class="quick-action" onclick="sendQuickMessage('我想送礼物')">🎀 我想送礼物</button>
+        <button class="quick-action" onclick="sendQuickMessage('给女朋友挑礼物')">💕 女朋友</button>
+        <button class="quick-action" onclick="sendQuickMessage('给父母挑礼物')">👨‍👩‍👦 父母</button>
+        <button class="quick-action" onclick="sendQuickMessage('给朋友挑礼物')">🧑‍🤝‍🧑 朋友</button>
+    </div>
+
+    <div class="input-area">
+        <input type="text" class="input-field" id="userInput" placeholder="告诉我你想送谁礼物..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+    const chatArea = document.getElementById('chatArea');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const quickActions = document.getElementById('quickActions');
+
+    // 数据模型存储
+    let dataModels = {};
+    let surfaceComponents = {};
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter' && !sendBtn.disabled) {
+            sendMessage();
+        }
+    }
+
+    function sendQuickMessage(text) {
+        userInput.value = text;
+        sendMessage();
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        const welcome = document.querySelector('.welcome');
+        if (welcome) welcome.style.display = 'none';
+        quickActions.style.display = 'none';
+
+        addUserMessage(text);
+        userInput.value = '';
+        sendBtn.disabled = true;
+
+        // 预建 AI 消息容器（loading + 文本流区 + A2UI 渲染区）
+        const msgContainer = createStreamContainer();
+        const textEl = msgContainer.querySelector('.stream-text');
+        const a2uiEl = msgContainer.querySelector('.stream-a2ui');
+
+        try {
+            const response = await fetch('/api/chat/stream', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_input: text, context_data: {} })
+            });
+
+            // 收到响应头即撤 loading
+            const loadingEl = msgContainer.querySelector('.loading');
+            if (loadingEl) loadingEl.remove();
+
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({}));
+                showStreamError(a2uiEl, err.detail || `HTTP ${response.status}`);
+                return;
+            }
+
+            const reader  = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buf = '';
+            let curEvent = '';
+            let curDataLines = [];
+
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+
+                buf += decoder.decode(value, { stream: true });
+                const lines = buf.split('\n');
+                buf = lines.pop();   // 末尾不完整行留到下次
+
+                for (const line of lines) {
+                    if (line.startsWith('event:')) {
+                        curEvent = line.slice(6).trim();
+                    } else if (line.startsWith('data:')) {
+                        curDataLines.push(line.length > 5 && line[5] === ' ' ? line.slice(6) : line.slice(5));
+                    } else if (line === '') {
+                        if (curEvent && curDataLines.length > 0) {
+                            handleSSEEvent(curEvent, curDataLines.join('\n'), textEl, a2uiEl, msgContainer);
+                        }
+                        curEvent = '';
+                        curDataLines = [];
+                    }
+                }
+            }
+
+        } catch (err) {
+            const loadingEl = msgContainer.querySelector('.loading');
+            if (loadingEl) loadingEl.remove();
+            showStreamError(a2uiEl, '网络错误: ' + err.message);
+        } finally {
+            sendBtn.disabled = false;
+            userInput.focus();
+        }
+    }
+
+    /** 创建带 loading / 文本流区 / A2UI 渲染区的 AI 消息容器 */
+    function createStreamContainer() {
+        const div = document.createElement('div');
+        div.className = 'message ai';
+        div.innerHTML = `
+            <div class="ai-header">
+                <div class="ai-avatar">✨</div>
+                <span class="ai-label">正在思考...</span>
+            </div>
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <span>AI 正在为你挑选...</span>
+            </div>
+            <div class="stream-text ai-text" style="white-space:pre-wrap;display:none"></div>
+            <div class="stream-a2ui"></div>
+        `;
+        chatArea.appendChild(div);
+        scrollToBottom();
+        return div;
+    }
+
+    /**
+     * 处理单条 SSE 事件。
+     * msgContainer._accMsgs — 该轮对话累积的 A2UI 消息对象（用于增量渲染）
+     */
+    function handleSSEEvent(eventType, dataStr, textEl, a2uiEl, msgContainer) {
+        try {
+            const data  = JSON.parse(dataStr);
+            const label = msgContainer.querySelector('.ai-label');
+
+            if (eventType === 'text') {
+                // 实时文本流
+                textEl.style.display = '';
+                textEl.textContent  += data.content || '';
+                if (label && label.textContent === '正在思考...') label.textContent = '正在回复...';
+                scrollToBottom();
+
+            } else if (eventType === 'a2ui_msg') {
+                // 单个 A2UI 消息对象（beginRendering / dataModelUpdate / 单组件 surfaceUpdate）
+                if (!msgContainer._accMsgs) msgContainer._accMsgs = [];
+                msgContainer._accMsgs.push(data);
+
+                // 有 surfaceUpdate 就立刻尝试渲染（beginRendering 和 dataModelUpdate 可能还没到）
+                if (data.surfaceUpdate || data.beginRendering) {
+                    const rendered = renderA2UI(msgContainer._accMsgs);
+                    if (rendered) {
+                        a2uiEl.innerHTML = '';      // 替换为最新渲染
+                        a2uiEl.appendChild(rendered);
+                        if (label) label.textContent = '正在生成...';
+                        scrollToBottom();
+                    }
+                }
+
+            } else if (eventType === 'a2ui_done') {
+                // 所有消息已到达，做最终完整渲染（确保最后一次 re-render 带全所有组件）
+                if (label) label.textContent = '搞定！快来看看吧';
+                if (msgContainer._accMsgs && msgContainer._accMsgs.length > 0) {
+                    const rendered = renderA2UI(msgContainer._accMsgs);
+                    if (rendered) {
+                        a2uiEl.innerHTML = '';
+                        a2uiEl.appendChild(rendered);
+                        scrollToBottom();
+                    }
+                }
+
+            } else if (eventType === 'error') {
+                if (label) label.textContent = '出错了';
+                showStreamError(a2uiEl, data.message || '未知错误');
+
+            } else if (eventType === 'done') {
+                if (label && (label.textContent === '正在思考...' || label.textContent === '正在回复...')) {
+                    label.textContent = '搞定！快来看看吧';
+                }
+            }
+        } catch (e) {
+            console.warn('SSE 解析失败:', e, dataStr);
+        }
+    }
+
+    function showStreamError(container, msg) {
+        container.innerHTML = `<div class="error-message">${escapeHtml(msg)}</div>`;
+        scrollToBottom();
+    }
+
+    async function sendAction(actionName, context, surfaceId, sourceComponentId) {
+        sendBtn.disabled = true;
+        const loadingId = addLoading();
+
+        try {
+            // 官方 v0.9 action 载荷格式
+            const actionPayload = {
+                version: 'v0.9',
+                action: {
+                    name: actionName,
+                    surfaceId: surfaceId || null,
+                    sourceComponentId: sourceComponentId || null,
+                    timestamp: new Date().toISOString(),
+                    context: context || {}
+                }
+            };
+
+            const response = await fetch('/api/action', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(actionPayload)
+            });
+
+            removeElement(loadingId);
+
+            if (!response.ok) {
+                const error = await response.json();
+                addErrorMessage(error.detail || '请求失败');
+                return;
+            }
+
+            const data = await response.json();
+            renderAIResponse(data);
+
+        } catch (error) {
+            removeElement(loadingId);
+            addErrorMessage('网络错误: ' + error.message);
+        } finally {
+            sendBtn.disabled = false;
+        }
+    }
+
+    function addUserMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'message user';
+        div.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+        chatArea.appendChild(div);
+        scrollToBottom();
+    }
+
+    function addLoading() {
+        const id = 'loading-' + Date.now();
+        const div = document.createElement('div');
+        div.id = id;
+        div.className = 'message ai';
+        div.innerHTML = `
+            <div class="ai-header">
+                <div class="ai-avatar">✨</div>
+                <span class="ai-label">正在思考...</span>
+            </div>
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <span>AI 正在为你挑选...</span>
+            </div>
+        `;
+        chatArea.appendChild(div);
+        scrollToBottom();
+        return id;
+    }
+
+    function addErrorMessage(error) {
+        const div = document.createElement('div');
+        div.className = 'message ai';
+        
+        let errorText = typeof error === 'string' ? error : JSON.stringify(error);
+        if (errorText.includes('429') || errorText.includes('RESOURCE_EXHAUSTED')) {
+            errorText = '⚠️ API 配额已用尽，请稍后再试';
+        }
+        
+        div.innerHTML = `
+            <div class="ai-header">
+                <div class="ai-avatar">✨</div>
+            </div>
+            <div class="error-message">${escapeHtml(errorText)}</div>
+        `;
+        chatArea.appendChild(div);
+        scrollToBottom();
+    }
+
+    function removeElement(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // ==================== A2UI Renderer ====================
+
+    function renderAIResponse(data) {
+        const container = document.createElement('div');
+        container.className = 'message ai';
+
+        let html = `
+            <div class="ai-header">
+                <div class="ai-avatar">✨</div>
+                <span class="ai-label">搞定！快来看看吧</span>
+            </div>
+        `;
+
+        if (data.text) {
+            html += `<div class="ai-text">${escapeHtml(data.text)}</div>`;
+        }
+
+        container.innerHTML = html;
+
+        if (data.a2ui && Array.isArray(data.a2ui) && data.a2ui.length > 0) {
+            const a2uiContainer = renderA2UI(data.a2ui);
+            if (a2uiContainer) {
+                container.appendChild(a2uiContainer);
+            }
+        }
+
+        chatArea.appendChild(container);
+        scrollToBottom();
+    }
+
+    function renderA2UI(messages) {
+        let currentSurfaceId = null;
+        let components = {};
+        let rootId = null;
+
+        // 处理所有消息
+        for (const msg of messages) {
+            if (msg.beginRendering) {
+                currentSurfaceId = msg.beginRendering.surfaceId;
+                rootId = msg.beginRendering.root;
+                dataModels[currentSurfaceId] = {};
+            }
+            
+            if (msg.surfaceUpdate) {
+                currentSurfaceId = msg.surfaceUpdate.surfaceId;
+                for (const comp of msg.surfaceUpdate.components) {
+                    components[comp.id] = comp;
+                }
+                surfaceComponents[currentSurfaceId] = components;
+            }
+            
+            if (msg.dataModelUpdate) {
+                const surfaceId = msg.dataModelUpdate.surfaceId;
+                const contents = msg.dataModelUpdate.contents || [];
+                if (!dataModels[surfaceId]) dataModels[surfaceId] = {};
+                
+                for (const item of contents) {
+                    if (item.valueString !== undefined) {
+                        dataModels[surfaceId][item.key] = item.valueString;
+                    } else if (item.valueNumber !== undefined) {
+                        dataModels[surfaceId][item.key] = item.valueNumber;
+                    } else if (item.valueBoolean !== undefined) {
+                        dataModels[surfaceId][item.key] = item.valueBoolean;
+                    } else if (item.valueMap !== undefined) {
+                        dataModels[surfaceId][item.key] = parseValueMap(item.valueMap);
+                    }
+                }
+            }
+        }
+
+        if (!rootId || !components[rootId]) {
+            console.warn('No root component found');
+            return null;
+        }
+
+        return renderComponent(components[rootId], components, currentSurfaceId);
+    }
+
+    function parseValueMap(valueMap) {
+        if (!Array.isArray(valueMap)) return valueMap;
+        
+        const result = {};
+        for (const item of valueMap) {
+            if (item.valueString !== undefined) {
+                result[item.key] = item.valueString;
+            } else if (item.valueNumber !== undefined) {
+                result[item.key] = item.valueNumber;
+            } else if (item.valueBoolean !== undefined) {
+                result[item.key] = item.valueBoolean;
+            } else if (item.valueMap !== undefined) {
+                result[item.key] = parseValueMap(item.valueMap);
+            }
+        }
+        return result;
+    }
+
+    function resolveDataPath(path, surfaceId) {
+        if (!path || !dataModels[surfaceId]) return '';
+        
+        // 移除开头的 /
+        const cleanPath = path.replace(/^\//, '');
+        const parts = cleanPath.split('/');
+        
+        let current = dataModels[surfaceId];
+        for (const part of parts) {
+            if (current && typeof current === 'object') {
+                current = current[part];
+            } else {
+                return '';
+            }
+        }
+        return current || '';
+    }
+
+    function renderComponent(compDef, allComponents, surfaceId) {
+        if (!compDef || !compDef.component) return null;
+
+        const compType = Object.keys(compDef.component)[0];
+        const compProps = compDef.component[compType];
+        
+        let el;
+
+        switch (compType) {
+            case 'Card':
+                el = document.createElement('div');
+                el.className = 'a2ui-card';
+                
+                if (compProps.child && allComponents[compProps.child]) {
+                    const child = renderComponent(allComponents[compProps.child], allComponents, surfaceId);
+                    if (child) el.appendChild(child);
+                }
+                
+                if (compProps.children?.explicitList) {
+                    for (const childId of compProps.children.explicitList) {
+                        if (allComponents[childId]) {
+                            const child = renderComponent(allComponents[childId], allComponents, surfaceId);
+                            if (child) el.appendChild(child);
+                        }
+                    }
+                }
+                break;
+
+            case 'Column':
+                el = document.createElement('div');
+                el.className = 'a2ui-column';
+                if (compProps.alignment) el.classList.add('alignment-' + compProps.alignment);
+                if (compProps.distribution) el.classList.add('distribution-' + compProps.distribution);
+                
+                if (compProps.children?.explicitList) {
+                    for (const childId of compProps.children.explicitList) {
+                        if (allComponents[childId]) {
+                            const child = renderComponent(allComponents[childId], allComponents, surfaceId);
+                            if (child) el.appendChild(child);
+                        }
+                    }
+                }
+                break;
+
+            case 'Row':
+                el = document.createElement('div');
+                
+                // 检查是否全是按钮
+                let allButtons = false;
+                let buttonCount = 0;
+                if (compProps.children?.explicitList) {
+                    buttonCount = compProps.children.explicitList.length;
+                    allButtons = compProps.children.explicitList.every(childId => {
+                        const childComp = allComponents[childId];
+                        return childComp?.component?.Button;
+                    });
+                }
+                
+                if (allButtons && buttonCount >= 2) {
+                    el.className = buttonCount === 2 ? 'a2ui-button-grid-2' : 'a2ui-button-grid';
+                } else {
+                    el.className = 'a2ui-row';
+                    if (compProps.distribution) el.classList.add('distribution-' + compProps.distribution);
+                    if (compProps.alignment) el.classList.add('alignment-' + compProps.alignment);
+                }
+                
+                if (compProps.children?.explicitList) {
+                    for (const childId of compProps.children.explicitList) {
+                        if (allComponents[childId]) {
+                            const child = renderComponent(allComponents[childId], allComponents, surfaceId);
+                            if (child) el.appendChild(child);
+                        }
+                    }
+                }
+                break;
+
+            case 'Grid':
+                el = document.createElement('div');
+                el.className = 'a2ui-grid';
+
+                const columns = Math.max(1, parseInt(compProps.columns || 1, 10));
+                el.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+
+                if (compProps.children?.explicitList) {
+                    for (const childId of compProps.children.explicitList) {
+                        if (allComponents[childId]) {
+                            const child = renderComponent(allComponents[childId], allComponents, surfaceId);
+                            if (child) el.appendChild(child);
+                        }
+                    }
+                }
+                break;
+
+            case 'Text':
+                el = document.createElement('span');
+                el.className = 'a2ui-text';
+                if (compProps.usageHint) el.classList.add(compProps.usageHint);
+                
+                let textContent = '';
+                if (compProps.text?.literalString) {
+                    textContent = compProps.text.literalString;
+                } else if (compProps.text?.path) {
+                    textContent = resolveDataPath(compProps.text.path, surfaceId);
+                }
+                el.textContent = textContent;
+                break;
+
+            case 'Image':
+                el = document.createElement('div');
+                el.className = 'a2ui-image';
+                if (compProps.fit) el.classList.add('fit-' + compProps.fit);
+                
+                const img = document.createElement('img');
+                if (compProps.url?.literalString) {
+                    img.src = compProps.url.literalString;
+                } else if (compProps.url?.path) {
+                    img.src = resolveDataPath(compProps.url.path, surfaceId);
+                }
+                img.alt = '';
+                img.onerror = () => { img.style.display = 'none'; };
+                el.appendChild(img);
+                break;
+
+            case 'Button':
+                el = document.createElement('button');
+                el.className = 'a2ui-button';
+                
+                // 获取按钮文本
+                let btnText = '';
+                if (compProps.text?.literalString) {
+                    btnText = compProps.text.literalString;
+                } else if (compProps.text?.path) {
+                    btnText = resolveDataPath(compProps.text.path, surfaceId);
+                } else if (compProps.child && allComponents[compProps.child]) {
+                    const childComp = allComponents[compProps.child];
+                    if (childComp.component?.Text) {
+                        const textProps = childComp.component.Text;
+                        if (textProps.text?.literalString) {
+                            btnText = textProps.text.literalString;
+                        } else if (textProps.text?.path) {
+                            btnText = resolveDataPath(textProps.text.path, surfaceId);
+                        }
+                    }
+                }
+                el.textContent = btnText;
+                
+                // 绑定点击事件
+                if (compProps.action) {
+                    el.addEventListener('click', () => {
+                        const context = {};
+                        if (compProps.action.context) {
+                            for (const ctx of compProps.action.context) {
+                                if (ctx.value?.literalString) {
+                                    context[ctx.key] = ctx.value.literalString;
+                                } else if (ctx.value?.path) {
+                                    context[ctx.key] = resolveDataPath(ctx.value.path, surfaceId);
+                                }
+                            }
+                        }
+                        sendAction(compProps.action.name, context, surfaceId, compDef.id);
+                    });
+                }
+                break;
+
+            default:
+                console.warn('Unknown component type:', compType);
+                return null;
+        }
+
+        if (el && compDef.id) {
+            el.dataset.componentId = compDef.id;
+        }
+
+        return el;
+    }
+</script>
+
+</body>
+</html>
+

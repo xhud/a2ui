@@ -1,0 +1,132 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "gift-budget",
+      "root": "main_column",
+      "styles": {
+        "primaryColor": "#7C3AED"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "gift-budget",
+      "components": [
+        {
+          "id": "main_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["intro_text", "section_card"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "intro_text",
+          "component": {
+            "Text": {
+              "text": { "path": "/intro" },
+              "usageHint": "body"
+            }
+          }
+        },
+        {
+          "id": "section_card",
+          "component": {
+            "Card": {
+              "child": "section_column"
+            }
+          }
+        },
+        {
+          "id": "section_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["header_text", "budget_grid"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "header_text",
+          "component": {
+            "Text": {
+              "text": { "literalString": "💰 预算范围" },
+              "usageHint": "h3"
+            }
+          }
+        },
+        {
+          "id": "budget_grid",
+          "component": {
+            "Grid": {
+              "children": {
+                "explicitList": ["btn_low", "btn_mid", "btn_high"]
+              },
+              "columns": 3
+            }
+          }
+        },
+        {
+          "id": "btn_low",
+          "component": {
+            "Button": {
+              "text": { "literalString": "100元以内" },
+              "action": {
+                "name": "select_budget",
+                "context": [
+                  { "key": "budget", "value": { "literalString": "under_100" } },
+                  { "key": "budgetLabel", "value": { "literalString": "100元以内" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_mid",
+          "component": {
+            "Button": {
+              "text": { "literalString": "100-500元" },
+              "action": {
+                "name": "select_budget",
+                "context": [
+                  { "key": "budget", "value": { "literalString": "100_500" } },
+                  { "key": "budgetLabel", "value": { "literalString": "100-500元" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_high",
+          "component": {
+            "Button": {
+              "text": { "literalString": "500元以上" },
+              "action": {
+                "name": "select_budget",
+                "context": [
+                  { "key": "budget", "value": { "literalString": "over_500" } },
+                  { "key": "budgetLabel", "value": { "literalString": "500元以上" } }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "gift-budget",
+      "path": "/",
+      "contents": [
+        { "key": "intro", "valueString": "了解了，您想给女朋友挑选礼物。接下来请告诉我您的预算范围，这样我能更精准地为您推荐哦~" }
+      ]
+    }
+  }
+]
+

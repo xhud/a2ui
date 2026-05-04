@@ -1,0 +1,225 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "gift-recipient",
+      "root": "main_column",
+      "styles": {
+        "primaryColor": "#7C3AED"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "gift-recipient",
+      "components": [
+        {
+          "id": "main_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["intro_text", "section_card", "skip_button"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "intro_text",
+          "component": {
+            "Text": {
+              "text": { "literalString": "挑选礼物确实需要花点心思，我是您的专属送礼顾问，很乐意为您出谋划策。为了能帮您挑到最得体的礼物，咱们先确定一下收礼的对象。请问您这心意是想送给谁的呢？" },
+              "usageHint": "body"
+            }
+          }
+        },
+        {
+          "id": "section_card",
+          "component": {
+            "Card": {
+              "child": "section_column"
+            }
+          }
+        },
+        {
+          "id": "section_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["header_text", "buttons_grid"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "header_text",
+          "component": {
+            "Text": {
+              "text": { "literalString": "🎁 送给谁？" },
+              "usageHint": "h3"
+            }
+          }
+        },
+        {
+          "id": "buttons_grid",
+          "component": {
+            "Grid": {
+              "children": {
+                "explicitList": ["btn_girlfriend", "btn_wife", "btn_parents", "btn_elders", "btn_children", "btn_friends", "btn_teacher", "btn_self", "btn_others"]
+              },
+              "columns": 3
+            }
+          }
+        },
+        {
+          "id": "btn_girlfriend",
+          "component": {
+            "Button": {
+              "text": { "literalString": "女朋友" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "girlfriend" } },
+                  { "key": "recipientLabel", "value": { "literalString": "女朋友" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_wife",
+          "component": {
+            "Button": {
+              "text": { "literalString": "老婆" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "wife" } },
+                  { "key": "recipientLabel", "value": { "literalString": "老婆" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_parents",
+          "component": {
+            "Button": {
+              "text": { "literalString": "父母" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "parents" } },
+                  { "key": "recipientLabel", "value": { "literalString": "父母" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_elders",
+          "component": {
+            "Button": {
+              "text": { "literalString": "长辈" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "elders" } },
+                  { "key": "recipientLabel", "value": { "literalString": "长辈" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_children",
+          "component": {
+            "Button": {
+              "text": { "literalString": "孩子" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "children" } },
+                  { "key": "recipientLabel", "value": { "literalString": "孩子" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_friends",
+          "component": {
+            "Button": {
+              "text": { "literalString": "知心好友" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "close_friends" } },
+                  { "key": "recipientLabel", "value": { "literalString": "知心好友" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_teacher",
+          "component": {
+            "Button": {
+              "text": { "literalString": "恩师" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "teacher" } },
+                  { "key": "recipientLabel", "value": { "literalString": "恩师" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_self",
+          "component": {
+            "Button": {
+              "text": { "literalString": "自己" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "self" } },
+                  { "key": "recipientLabel", "value": { "literalString": "自己" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_others",
+          "component": {
+            "Button": {
+              "text": { "literalString": "其他对象" },
+              "action": {
+                "name": "select_recipient",
+                "context": [
+                  { "key": "recipient", "value": { "literalString": "others" } },
+                  { "key": "recipientLabel", "value": { "literalString": "其他对象" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "skip_button",
+          "component": {
+            "Button": {
+              "text": { "literalString": "跳过，直接推荐吧" },
+              "action": {
+                "name": "skip_selection",
+                "context": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]
+

@@ -1,0 +1,307 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "gift-list",
+      "root": "main_column",
+      "styles": {
+        "primaryColor": "#7C3AED"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "gift-list",
+      "components": [
+        {
+          "id": "main_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["intro_text", "gifts_column"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "intro_text",
+          "component": {
+            "Text": {
+              "text": { "path": "/intro" },
+              "usageHint": "body"
+            }
+          }
+        },
+        {
+          "id": "gifts_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["gift_card_1", "gift_card_2", "gift_card_3"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "gift_card_1",
+          "component": {
+            "Card": {
+              "child": "gift_row_1"
+            }
+          }
+        },
+        {
+          "id": "gift_row_1",
+          "component": {
+            "Row": {
+              "children": {
+                "explicitList": ["gift_image_1", "gift_info_1", "gift_btn_1"]
+              },
+              "alignment": "center",
+              "distribution": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_image_1",
+          "component": {
+            "Image": {
+              "url": { "path": "/gifts/0/imageUrl" },
+              "fit": "cover"
+            }
+          }
+        },
+        {
+          "id": "gift_info_1",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["gift_name_1", "gift_price_1"]
+              },
+              "alignment": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_name_1",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/0/name" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "gift_price_1",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/0/price" },
+              "usageHint": "caption"
+            }
+          }
+        },
+        {
+          "id": "gift_btn_1",
+          "component": {
+            "Button": {
+              "text": { "literalString": "查看" },
+              "action": {
+                "name": "view_gift",
+                "context": [
+                  { "key": "giftId", "value": { "path": "/gifts/0/id" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "gift_card_2",
+          "component": {
+            "Card": {
+              "child": "gift_row_2"
+            }
+          }
+        },
+        {
+          "id": "gift_row_2",
+          "component": {
+            "Row": {
+              "children": {
+                "explicitList": ["gift_image_2", "gift_info_2", "gift_btn_2"]
+              },
+              "alignment": "center",
+              "distribution": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_image_2",
+          "component": {
+            "Image": {
+              "url": { "path": "/gifts/1/imageUrl" },
+              "fit": "cover"
+            }
+          }
+        },
+        {
+          "id": "gift_info_2",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["gift_name_2", "gift_price_2"]
+              },
+              "alignment": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_name_2",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/1/name" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "gift_price_2",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/1/price" },
+              "usageHint": "caption"
+            }
+          }
+        },
+        {
+          "id": "gift_btn_2",
+          "component": {
+            "Button": {
+              "text": { "literalString": "查看" },
+              "action": {
+                "name": "view_gift",
+                "context": [
+                  { "key": "giftId", "value": { "path": "/gifts/1/id" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "gift_card_3",
+          "component": {
+            "Card": {
+              "child": "gift_row_3"
+            }
+          }
+        },
+        {
+          "id": "gift_row_3",
+          "component": {
+            "Row": {
+              "children": {
+                "explicitList": ["gift_image_3", "gift_info_3", "gift_btn_3"]
+              },
+              "alignment": "center",
+              "distribution": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_image_3",
+          "component": {
+            "Image": {
+              "url": { "path": "/gifts/2/imageUrl" },
+              "fit": "cover"
+            }
+          }
+        },
+        {
+          "id": "gift_info_3",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["gift_name_3", "gift_price_3"]
+              },
+              "alignment": "start"
+            }
+          }
+        },
+        {
+          "id": "gift_name_3",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/2/name" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "gift_price_3",
+          "component": {
+            "Text": {
+              "text": { "path": "/gifts/2/price" },
+              "usageHint": "caption"
+            }
+          }
+        },
+        {
+          "id": "gift_btn_3",
+          "component": {
+            "Button": {
+              "text": { "literalString": "查看" },
+              "action": {
+                "name": "view_gift",
+                "context": [
+                  { "key": "giftId", "value": { "path": "/gifts/2/id" } }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "gift-list",
+      "path": "/",
+      "contents": [
+        { "key": "intro", "valueString": "根据您的需求，我为您精选了以下礼物推荐：" },
+        {
+          "key": "gifts",
+          "valueMap": [
+            {
+              "key": "0",
+              "valueMap": [
+                { "key": "id", "valueString": "G001" },
+                { "key": "name", "valueString": "施华洛世奇水晶项链" },
+                { "key": "price", "valueString": "¥399" },
+                { "key": "imageUrl", "valueString": "https://img14.360buyimg.com/n1/jfs/t1/example1.jpg" }
+              ]
+            },
+            {
+              "key": "1",
+              "valueMap": [
+                { "key": "id", "valueString": "G002" },
+                { "key": "name", "valueString": "迪奥口红礼盒套装" },
+                { "key": "price", "valueString": "¥450" },
+                { "key": "imageUrl", "valueString": "https://img14.360buyimg.com/n1/jfs/t1/example2.jpg" }
+              ]
+            },
+            {
+              "key": "2",
+              "valueMap": [
+                { "key": "id", "valueString": "G003" },
+                { "key": "name", "valueString": "野兽派永生花礼盒" },
+                { "key": "price", "valueString": "¥388" },
+                { "key": "imageUrl", "valueString": "https://img14.360buyimg.com/n1/jfs/t1/example3.jpg" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+

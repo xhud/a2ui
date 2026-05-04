@@ -1,0 +1,191 @@
+[
+  {
+    "beginRendering": {
+      "surfaceId": "gift-scene",
+      "root": "main_column",
+      "styles": {
+        "primaryColor": "#7C3AED"
+      }
+    }
+  },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "gift-scene",
+      "components": [
+        {
+          "id": "main_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["intro_text", "section_card", "skip_button"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "intro_text",
+          "component": {
+            "Text": {
+              "text": { "path": "/intro" },
+              "usageHint": "body"
+            }
+          }
+        },
+        {
+          "id": "section_card",
+          "component": {
+            "Card": {
+              "child": "section_column"
+            }
+          }
+        },
+        {
+          "id": "section_column",
+          "component": {
+            "Column": {
+              "children": {
+                "explicitList": ["header_text", "buttons_grid"]
+              },
+              "alignment": "stretch"
+            }
+          }
+        },
+        {
+          "id": "header_text",
+          "component": {
+            "Text": {
+              "text": { "literalString": "🎉 场景是？" },
+              "usageHint": "h3"
+            }
+          }
+        },
+        {
+          "id": "buttons_grid",
+          "component": {
+            "Grid": {
+              "children": {
+                "explicitList": ["btn_valentine", "btn_birthday", "btn_anniversary", "btn_confession", "btn_newyear", "btn_others"]
+              },
+              "columns": 3
+            }
+          }
+        },
+        {
+          "id": "btn_valentine",
+          "component": {
+            "Button": {
+              "text": { "literalString": "情人节礼物" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "valentine" } },
+                  { "key": "sceneLabel", "value": { "literalString": "情人节礼物" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_birthday",
+          "component": {
+            "Button": {
+              "text": { "literalString": "生日惊喜" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "birthday" } },
+                  { "key": "sceneLabel", "value": { "literalString": "生日惊喜" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_anniversary",
+          "component": {
+            "Button": {
+              "text": { "literalString": "恋爱纪念" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "anniversary" } },
+                  { "key": "sceneLabel", "value": { "literalString": "恋爱纪念" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_confession",
+          "component": {
+            "Button": {
+              "text": { "literalString": "浪漫表白" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "confession" } },
+                  { "key": "sceneLabel", "value": { "literalString": "浪漫表白" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_newyear",
+          "component": {
+            "Button": {
+              "text": { "literalString": "小年好礼" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "newyear" } },
+                  { "key": "sceneLabel", "value": { "literalString": "小年好礼" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "btn_others",
+          "component": {
+            "Button": {
+              "text": { "literalString": "其他场景" },
+              "action": {
+                "name": "select_scene",
+                "context": [
+                  { "key": "scene", "value": { "literalString": "others" } },
+                  { "key": "sceneLabel", "value": { "literalString": "其他场景" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "skip_button",
+          "component": {
+            "Button": {
+              "text": { "literalString": "跳过，直接推荐吧" },
+              "action": {
+                "name": "skip_scene",
+                "context": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "gift-scene",
+      "path": "/",
+      "contents": [
+        { "key": "intro", "valueString": "给女朋友准备礼物，真的是一份充满心意的浪漫表达呢！您是想在什么特别的场景下送礼呢？比如情人节、生日，还是日常的小惊喜？" },
+        { "key": "recipient", "valueString": "girlfriend" },
+        { "key": "recipientLabel", "valueString": "女朋友" }
+      ]
+    }
+  }
+]
+
